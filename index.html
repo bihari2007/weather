@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Weather App - By Aman Raj</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="weather-card">
+        <h2>🌤️ Live Weather App</h2>
+        
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="City ka naam likho (e.g. Delhi, Patna)...">
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <button id="locationBtn" class="location-btn">📍 Live Location Detect Karein</button>
+
+        <div id="statusText" class="status-text"></div>
+
+        <div id="weatherDetails" class="weather-details" style="display: none;">
+            <h1 id="cityName">--</h1>
+            <div class="temp-box">
+                <span id="temperature">--</span>°C
+            </div>
+            <p id="description" class="description">--</p>
+
+            <div class="extra-info">
+                <div class="info-item">
+                    <span>💧 Humidity</span>
+                    <strong id="humidity">--%</strong>
+                </div>
+                <div class="info-item">
+                    <span>💨 Wind Speed</span>
+                    <strong id="windSpeed">-- km/h</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- ℹ️ About Section -->
+        <hr class="divider">
+        
+        <button id="aboutToggleBtn" class="about-toggle-btn">About This App</button>
+        
+        <div id="aboutSection" class="about-section" style="display: none;">
+            <h3>About Weather App</h3>
+            <p>Yeh App OpenWeatherMap API ka istemal karke real-time weather details (Temperature, Humidity, Wind Speed) pradan karti hai.</p>
+            <div class="about-features">
+                <span>⚡ Real-Time Data</span>
+                <span>📍 GPS Auto-Location</span>
+                <span>🌍 Global Search</span>
+            </div>
+        </div>
+
+        <!-- ❤️ Developer Credit Footer -->
+        <footer class="card-footer">
+            Developed with ❤️ by <a href="https://www.imagetoolify.in/aman-raj/" target="_blank" rel="noopener noreferrer">Aman Raj</a>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
