@@ -11,6 +11,8 @@ const description = document.getElementById('description');
 const humidity = document.getElementById('humidity');
 const windSpeed = document.getElementById('windSpeed');
 const statusText = document.getElementById('statusText');
+const aboutToggleBtn = document.getElementById('aboutToggleBtn');
+const aboutSection = document.getElementById('aboutSection');
 
 async function fetchOpenWeatherData(url) {
     statusText.style.color = '#38bdf8';
@@ -23,7 +25,7 @@ async function fetchOpenWeatherData(url) {
 
         if (response.status === 401) {
             statusText.style.color = '#f87171';
-            statusText.textContent = '❌ Invalid API Key! Key activate hone mein 30-60 mins lag sakte hain.';
+            statusText.textContent = '❌ Invalid API Key! Key activate hone mein time lag sakta hai.';
             return;
         }
 
@@ -39,7 +41,7 @@ async function fetchOpenWeatherData(url) {
             return;
         }
 
-        // Display Data Update
+        // Update UI Data
         cityName.textContent = `${data.name}, ${data.sys.country}`;
         temperature.textContent = Math.round(data.main.temp);
         description.textContent = data.weather[0].description;
@@ -70,7 +72,6 @@ locationBtn.addEventListener('click', () => {
     if (navigator.geolocation) {
         statusText.style.color = '#38bdf8';
         statusText.textContent = 'Location detect ho rahi hai...';
-
         navigator.geolocation.getCurrentPosition(
             (pos) => {
                 const lat = pos.coords.latitude;
@@ -83,10 +84,22 @@ locationBtn.addEventListener('click', () => {
                 statusText.textContent = '❌ Location access denied.';
             }
         );
+    } else {
+        statusText.style.color = '#f87171';
+        statusText.textContent = '❌ Browser geolocation support nahi karta.';
     }
 });
 
 // Enter key shortcut
 cityInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') searchBtn.click();
+});
+
+// Toggle About Section
+aboutToggleBtn.addEventListener('click', () => {
+    if (aboutSection.style.display === 'none' || aboutSection.style.display === '') {
+        aboutSection.style.display = 'block';
+    } else {
+        aboutSection.style.display = 'none';
+    }
 });
