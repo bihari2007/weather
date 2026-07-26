@@ -8,10 +8,10 @@
 </head>
 <body>
     <div class="weather-card">
-        <h2>☀️ Live Weather App</h2>
+        <h2>🌦️ Live Weather App</h2>
         
         <div class="search-box">
-            <input type="text" id="cityInput" placeholder="City ka naam likho (e.g. Delhi, Patna)...">
+            <input type="text" id="cityInput" placeholder="City ka naam likho (e.g. Delhi)...">
             <button id="searchBtn">Search</button>
         </div>
 
@@ -21,9 +21,14 @@
 
         <div id="weatherDetails" class="weather-details" style="display: none;">
             <h1 id="cityName">--</h1>
-            <div class="temp-box">
-                <span id="temperature">--</span>°C
+            
+            <div class="main-temp-wrapper">
+                <img id="weatherIcon" src="" alt="Weather Icon" class="weather-icon">
+                <div class="temp-box">
+                    <span id="temperature">--</span>°C
+                </div>
             </div>
+
             <p id="description" class="description">--</p>
 
             <div class="extra-info">
@@ -36,6 +41,14 @@
                     <strong id="windSpeed">-- km/h</strong>
                 </div>
             </div>
+
+            <!-- Forecast Section -->
+            <div class="forecast-section">
+                <h3>5-Day Forecast</h3>
+                <div id="forecastContainer" class="forecast-container">
+                    <!-- Dynamic Cards via JS -->
+                </div>
+            </div>
         </div>
 
         <!-- About Section -->
@@ -45,11 +58,11 @@
         
         <div id="aboutSection" class="about-section" style="display: none;">
             <h3>About Weather App</h3>
-            <p>Yeh App OpenWeatherMap API ka istemal karke real-time weather details (Temperature, Humidity, Wind Speed) pradan karti hai.</p>
+            <p>Yeh App OpenWeatherMap API ka istemal karke real-time weather details aur 5-day forecast pradan karti hai.</p>
             <div class="about-features">
                 <span>⚡ Real-Time Data</span>
                 <span>📍 GPS Auto-Location</span>
-                <span>🌐 Global Search</span>
+                <span>📅 5-Day Forecast</span>
             </div>
         </div>
 
