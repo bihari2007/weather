@@ -29,7 +29,7 @@ function updateBackground(weatherMain) {
 
 async function fetchWeatherAndForecast(weatherUrl, forecastUrl) {
     statusText.style.color = '#38bdf8';
-    statusText.textContent = 'Weather load ho raha hai...';
+    statusText.textContent = 'Loading weather data...';
     weatherDetails.style.display = 'none';
 
     try {
@@ -43,7 +43,7 @@ async function fetchWeatherAndForecast(weatherUrl, forecastUrl) {
 
         if (weatherRes.status !== 200) {
             statusText.style.color = '#f87171';
-            statusText.textContent = `❌ ${data.message || 'City nahi mili!'}`;
+            statusText.textContent = `❌ ${data.message || 'City not found!'}`;
             return;
         }
 
@@ -61,7 +61,9 @@ async function fetchWeatherAndForecast(weatherUrl, forecastUrl) {
         updateBackground(data.weather[0].main);
 
         // Render 5-Day Forecast
-        renderForecast(forecastData.list);
+        if (forecastData.list) {
+            renderForecast(forecastData.list);
+        }
 
         statusText.textContent = '';
         weatherDetails.style.display = 'block';
@@ -76,7 +78,6 @@ async function fetchWeatherAndForecast(weatherUrl, forecastUrl) {
 function renderForecast(list) {
     forecastContainer.innerHTML = '';
     
-    // OpenWeatherMap har 3 ghante ka data deta hai, hum har din dopahar (12:00) ka filter kar rahe hain
     const dailyData = list.filter(item => item.dt_txt.includes('12:00:00'));
 
     dailyData.slice(0, 5).forEach(item => {
@@ -111,13 +112,22 @@ locationBtn.addEventListener('click', () => {
     if (navigator.geolocation) {
         statusText.style.color = '#38bdf8';
         statusText.textContent = 'Detecting location...';
-        navigator.geolocation.getCurrentPosition((pos) => {
-            const lat = pos.coords.latitude;
-            const lon = pos.coords.longitude;
-            const weatherUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`;
-            const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`;
-            fetchWeatherAndForecast(weatherUrl, forecastUrl);
-        });
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                const lat = pos.coords.latitude;
+                const lon = pos.coords.longitude;
+                const weatherUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`;
+                const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`;
+                fetchWeatherAndForecast(weatherUrl, forecastUrl);
+            },
+            () => {
+                statusText.style.color = '#f87171';
+                statusText.textContent = '❌ Location permission denied.';
+            }
+        );
+    } else {
+        statusText.style.color = '#f87171';
+        statusText.textContent = '❌ Geolocation not supported by browser.';
     }
 });
 
@@ -126,7 +136,7 @@ cityInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') searchBtn.click();
 });
 
-// Toggle About
+// Toggle About Section
 aboutToggleBtn.addEventListener('click', () => {
-    aboutSection.style.display = aboutSection.style.display === 'none' ? 'block' : 'none';
+    aboutSection.style.display = (aboutSection.style.display === 'none' || aboutSection.style.display === '') ? 'block' : 'none';
 });
